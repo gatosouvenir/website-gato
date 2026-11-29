@@ -80,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
    EDIT DI SINI — semua isi website ada di blok ini
    ===================================================== */
 const SITE = {
-  name: "NAMA BRAND",                 // Gato Souvenir
+  name: "GATO SOUVENIR",                 // Gato Souvenir
   logo: "images/logo.png",            // taruh logo di folder images (kalau tidak ada, nama brand dipakai)
   tagline: ".",
   intro: "",
@@ -125,11 +125,11 @@ function card(p, i) {
 }
 function openProduct(i) {
   const p = PRODUCTS[i];
-  const msg = encodeURIComponent(`Halo, saya mau pesan ${p.name} (${rp(p.price)}). Ukuran: `);
+  const msg = encodeURIComponent(`Halo, saya mau pesan ${p.name} (${rp(p.price)}). Size: `);
   $("#dlg").innerHTML = `<button class="x" aria-label="Tutup" onclick="dlg.close()">×</button>
     <div class="dg">${img(p.img, p.name)}<div class="info"><h3>${esc(p.name)}</h3><div>${rp(p.price)}</div>
     <p style="color:var(--mute)">${esc(p.desc || "")}</p><p>Ukuran: ${esc(p.sizes || "-")}</p>
-    <a class="btn" href="https://wa.me/${SITE.whatsapp}?text=${msg}" target="_blank" rel="noopener">Pesan lewat WhatsApp</a></div></div>`;
+    <a class="btn" href="https://wa.me/${SITE.whatsapp}?text=${msg}" target="_blank" rel="noopener">Order Here</a></div></div>`;
   $("#dlg").showModal();
 }
 function setFilter(id) { filter = id; location.hash = "shop"; render(); }
@@ -138,13 +138,13 @@ const pages = {
   home() {
     const feat = PRODUCTS.slice(0, 4).map(p => card(p, PRODUCTS.indexOf(p))).join("");
     return `<section class="hero"><div><h1>${esc(SITE.tagline)}</h1><p>${esc(SITE.intro)}</p>
-      <a class="btn" href="#shop" onclick="filter='all'">Lihat produk</a> <a class="btn alt" href="#stockist">Cari toko</a></div>
+      <a class="btn" href="#shop" onclick="filter='all'">Shop</a> <a class="btn alt" href="#stockist">Stockist</a></div>
       ${img(SITE.heroImage, SITE.name)}</section>
-      <div class="row"><h2>Produk terbaru</h2><a href="#shop" onclick="filter='all'">Semua produk</a></div>
+      <div class="row"><h2>New Arrival</h2><a href="#shop" onclick="filter='all'">All Product</a></div>
       <div class="grid">${feat}</div>`;
   },
   shop() {
-    const chips = [{ id: "all", name: "Semua" }, ...CATEGORIES].map(c =>
+    const chips = [{ id: "all", name: "All" }, ...CATEGORIES].map(c =>
       `<button class="chip ${filter === c.id ? "on" : ""}" onclick="setFilter('${c.id}')">${esc(c.name)}</button>`).join("");
     const list = PRODUCTS.map((p, i) => [p, i]).filter(([p]) => filter === "all" || p.cat === filter);
     return `<h2>Shop</h2><div class="chips">${chips}</div>` +
@@ -157,7 +157,7 @@ const pages = {
     }).join("") + `</div>`;
   },
   stockist() {
-    return `<h2>Stockist</h2><p style="color:var(--mute);margin:-8px 0 20px">Toko offline yang menjual produk kami.</p><div class="stk">` +
+    return `<h2>Stockist</h2><p style="color:var(--mute);margin:-8px 0 20px">Offline Stockist.</p><div class="stk">` +
       STOCKISTS.map(s => `<div class="s"><h3>${esc(s.name)}</h3><p>${esc(s.address)}</p><p>${esc(s.hours)}</p>
         <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + " " + s.address)}" target="_blank" rel="noopener">Buka di Google Maps</a></div>`).join("") + `</div>`;
   }
@@ -171,8 +171,8 @@ function render() {
 }
 
 document.title = SITE.name + " — Clothing";
-$("#brand").innerHTML = `<img src="${esc(SITE.logo)}" alt="" onerror="this.remove()">${esc(SITE.name)}`;
-$("#foot").innerHTML = `© ${new Date().getFullYear()} ${esc(SITE.name)} · <a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`;
+$("#brand").innerHTML = `<img src="${esc(SITE.logo)}" alt="" onerror="this.remove()">${esc(SITE.GatoSouvenir)}`;
+$("#foot").innerHTML = `© ${new Date().getFullYear()} ${esc(SITE.name)} · <a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/${SITE.6281219655351}" target="_blank" rel="noopener">WhatsApp</a>`;
 window.addEventListener("hashchange", render);
 render();
 </script>
