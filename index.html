@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAMA BRAND — Clothing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#141414;--mute:#767676;--line:#e8e8e8;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand img{height:34px;width:auto;display:block}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{padding:4px 0;border-bottom:2px solid transparent}
+nav a.on{border-color:var(--ink)}
+main{max-width:1120px;margin:auto;padding:0 20px 80px}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:18px 0 26px;color:var(--mute);max-width:44ch}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 26px;border:0;font-weight:500}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.ph{background:var(--soft);display:grid;place-items:center;color:#b0b0b0;font-size:13px;aspect-ratio:4/5;width:100%}
+.hero .ph{aspect-ratio:1}
+img.fill{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--soft)}
+.hero img.fill{aspect-ratio:1}
+h2{font-size:28px;font-weight:800;letter-spacing:-.01em;margin:48px 0 22px}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.row a{font-size:14px;border-bottom:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+.card{text-align:left;background:none;border:0;padding:0}
+.card .t{margin-top:10px;font-size:15px}
+.card .p{color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:#fff;padding:8px 16px;font-size:14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{position:relative;display:block}
+.cat .lbl{margin-top:10px;font-weight:700;display:flex;justify-content:space-between}
+.cat .lbl span{color:var(--mute);font-weight:400}
+.stk{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.s{padding:22px 0;border-top:1px solid var(--line)}
+.s h3{font-size:18px}
+.s p{color:var(--mute);font-size:15px}
+.s a{display:inline-block;margin-top:8px;font-size:14px;border-bottom:1px solid var(--ink)}
+.empty{color:var(--mute);padding:40px 0}
+dialog{border:0;padding:0;max-width:820px;width:calc(100% - 32px);margin:auto}
+dialog::backdrop{background:#0008}
+.dg{display:grid;grid-template-columns:1fr 1fr}
+.dg .info{padding:28px;display:flex;flex-direction:column;gap:10px}
+.dg h3{font-size:24px;line-height:1.15}
+.x{position:absolute;top:8px;right:12px;background:#fff;border:0;font-size:26px;line-height:1;padding:4px 10px}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero,.dg{grid-template-columns:1fr}.grid,.cats{grid-template-columns:repeat(2,1fr)}.stk{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#home" id="brand"></a>
+  <nav id="nav">
+    <a href="#home" data-p="home">Home</a>
+    <a href="#shop" data-p="shop">Shop</a>
+    <a href="#categories" data-p="categories">Categories</a>
+    <a href="#stockist" data-p="stockist">Stockist</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<dialog id="dlg"></dialog>
+
+<script>
+/* =====================================================
+   EDIT DI SINI — semua isi website ada di blok ini
+   ===================================================== */
+const SITE = {
+  name: "NAMA BRAND",                 // ganti nama brand
+  logo: "images/logo.png",            // taruh logo di folder images (kalau tidak ada, nama brand dipakai)
+  tagline: "Pakaian harian yang simpel dan nyaman.",
+  intro: "Koleksi kaos, topi, tas, dan aksesoris. Lihat katalog, lalu pesan lewat WhatsApp atau kunjungi stockist terdekat.",
+  heroImage: "images/hero.jpg",
+  whatsapp: "6281234567890",          // nomor WA format 62..., tanpa + atau 0 di depan
+  instagram: "https://instagram.com/namabrand"
+};
+
+const CATEGORIES = [
+  { id: "tshirt",      name: "T-Shirt",     img: "images/cat-tshirt.jpg" },
+  { id: "caps",        name: "Caps",        img: "images/cat-caps.jpg" },
+  { id: "bag",         name: "Bag",         img: "images/cat-bag.jpg" },
+  { id: "accessories", name: "Accessories", img: "images/cat-accessories.jpg" }
+];
+
+// Tambah produk: salin satu baris, ubah isinya. "cat" harus sama dengan id kategori di atas.
+const PRODUCTS = [
+  { name: "Basic Tee Putih",   cat: "tshirt",      price: 135000, img: "images/tee-putih.jpg",   sizes: "S, M, L, XL", desc: "Katun combed 24s, potongan regular." },
+  { name: "Logo Tee Hitam",    cat: "tshirt",      price: 149000, img: "images/tee-hitam.jpg",   sizes: "S, M, L, XL", desc: "Sablon logo di dada, bahan tebal dan adem." },
+  { name: "Six Panel Cap",     cat: "caps",        price: 99000,  img: "images/cap-1.jpg",       sizes: "All size",    desc: "Strap belakang bisa diatur." },
+  { name: "Tote Bag Canvas",   cat: "bag",         price: 89000,  img: "images/tote-1.jpg",      sizes: "One size",    desc: "Kanvas tebal, muat laptop 14 inci." },
+  { name: "Sling Bag",         cat: "bag",         price: 189000, img: "images/sling-1.jpg",     sizes: "One size",    desc: "Tahan percikan air, 2 kantong." },
+  { name: "Woven Keychain",    cat: "accessories", price: 35000,  img: "images/keychain-1.jpg",  sizes: "One size",    desc: "Tenun dengan logo brand." }
+];
+
+const STOCKISTS = [
+  { name: "Toko Contoh Semarang", city: "Semarang", address: "Jl. Pandanaran No. 10, Semarang", hours: "Setiap hari, 10.00–21.00" },
+  { name: "Toko Contoh Yogyakarta", city: "Yogyakarta", address: "Jl. Prawirotaman No. 5, Yogyakarta", hours: "Setiap hari, 11.00–20.00" }
+];
+/* ================= akhir blok edit ================= */
+
+const $ = s => document.querySelector(s);
+const rp = n => "Rp " + n.toLocaleString("id-ID");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let filter = "all";
+
+function img(src, alt, cls = "fill") {
+  return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph&quot;>Foto belum ada</div>'">`;
+}
+function card(p, i) {
+  return `<button class="card" onclick="openProduct(${i})">${img(p.img, p.name)}<div class="t">${esc(p.name)}</div><div class="p">${rp(p.price)}</div></button>`;
+}
+function openProduct(i) {
+  const p = PRODUCTS[i];
+  const msg = encodeURIComponent(`Halo, saya mau pesan ${p.name} (${rp(p.price)}). Ukuran: `);
+  $("#dlg").innerHTML = `<button class="x" aria-label="Tutup" onclick="dlg.close()">×</button>
+    <div class="dg">${img(p.img, p.name)}<div class="info"><h3>${esc(p.name)}</h3><div>${rp(p.price)}</div>
+    <p style="color:var(--mute)">${esc(p.desc || "")}</p><p>Ukuran: ${esc(p.sizes || "-")}</p>
+    <a class="btn" href="https://wa.me/${SITE.whatsapp}?text=${msg}" target="_blank" rel="noopener">Pesan lewat WhatsApp</a></div></div>`;
+  $("#dlg").showModal();
+}
+function setFilter(id) { filter = id; location.hash = "shop"; render(); }
+
+const pages = {
+  home() {
+    const feat = PRODUCTS.slice(0, 4).map(p => card(p, PRODUCTS.indexOf(p))).join("");
+    return `<section class="hero"><div><h1>${esc(SITE.tagline)}</h1><p>${esc(SITE.intro)}</p>
+      <a class="btn" href="#shop" onclick="filter='all'">Lihat produk</a> <a class="btn alt" href="#stockist">Cari toko</a></div>
+      ${img(SITE.heroImage, SITE.name)}</section>
+      <div class="row"><h2>Produk terbaru</h2><a href="#shop" onclick="filter='all'">Semua produk</a></div>
+      <div class="grid">${feat}</div>`;
+  },
+  shop() {
+    const chips = [{ id: "all", name: "Semua" }, ...CATEGORIES].map(c =>
+      `<button class="chip ${filter === c.id ? "on" : ""}" onclick="setFilter('${c.id}')">${esc(c.name)}</button>`).join("");
+    const list = PRODUCTS.map((p, i) => [p, i]).filter(([p]) => filter === "all" || p.cat === filter);
+    return `<h2>Shop</h2><div class="chips">${chips}</div>` +
+      (list.length ? `<div class="grid">${list.map(([p, i]) => card(p, i)).join("")}</div>` : `<p class="empty">Belum ada produk di kategori ini.</p>`);
+  },
+  categories() {
+    return `<h2>Categories</h2><div class="cats">` + CATEGORIES.map(c => {
+      const n = PRODUCTS.filter(p => p.cat === c.id).length;
+      return `<a class="cat" href="#shop" onclick="filter='${c.id}'">${img(c.img, c.name)}<div class="lbl">${esc(c.name)}<span>${n} produk</span></div></a>`;
+    }).join("") + `</div>`;
+  },
+  stockist() {
+    return `<h2>Stockist</h2><p style="color:var(--mute);margin:-8px 0 20px">Toko offline yang menjual produk kami.</p><div class="stk">` +
+      STOCKISTS.map(s => `<div class="s"><h3>${esc(s.name)}</h3><p>${esc(s.address)}</p><p>${esc(s.hours)}</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + " " + s.address)}" target="_blank" rel="noopener">Buka di Google Maps</a></div>`).join("") + `</div>`;
+  }
+};
+
+function render() {
+  const p = (location.hash.slice(1) in pages) ? location.hash.slice(1) : "home";
+  $("#app").innerHTML = pages[p]();
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.p === p));
+  window.scrollTo(0, 0);
+}
+
+document.title = SITE.name + " — Clothing";
+$("#brand").innerHTML = `<img src="${esc(SITE.logo)}" alt="" onerror="this.remove()">${esc(SITE.name)}`;
+$("#foot").innerHTML = `© ${new Date().getFullYear()} ${esc(SITE.name)} · <a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`;
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
